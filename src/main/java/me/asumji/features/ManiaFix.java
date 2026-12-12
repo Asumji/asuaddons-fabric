@@ -48,7 +48,7 @@ public class ManiaFix {
     private static final double FLOOR_OFFSET = 3.75;
     //The boss can stand on higher/lower blocks and the mania also covers stairs, walls etc. so multiple layers are scanned
     private static final int LAYER_RANGE = 4;
-    //Every stage gets rescanned for a second as the arena might not have fully changed yet
+    //Only if the first scan of a stage found nothing, a later scan must never replace a result as overlapping manias cover the blocks
     private static final int RESCAN_TICKS = 20;
     private static final int RESCAN_INTERVAL = 5;
     //Ticks without mania before the next one is counted, so a short name change doesn't count twice
@@ -119,7 +119,7 @@ public class ManiaFix {
             rescanTicks = RESCAN_TICKS;
             safeBlocks = new ArrayList<>();
             scanMania(minecraftClient, boss);
-        } else if (rescanTicks > 0 && --rescanTicks % RESCAN_INTERVAL == 0) {
+        } else if (safeBlocks.isEmpty() && rescanTicks > 0 && --rescanTicks % RESCAN_INTERVAL == 0) {
             scanMania(minecraftClient, boss);
         }
     }
@@ -151,7 +151,6 @@ public class ManiaFix {
 
         List<ArmorStand> stands = minecraftClient.level.getEntitiesOfClass(ArmorStand.class, minecraftClient.player.getBoundingBox().inflate(16), Entity::hasCustomName);
         String playerName = minecraftClient.player.getScoreboardName();
-        //String playerName = "NiekHSM";
         List<String> ownerNames = new ArrayList<>();
         ownerNames.add(getOwnerName(playerName));
         for (String nick : Nick.getNicks()) ownerNames.add(getOwnerName(nick));
