@@ -1,0 +1,39 @@
+name: Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: "Release tag and title (leave empty to use the minecraft version)"
+                required: false
+                type: string
+
+permissions:
+    contents: write
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v5
+            -   name: Setup JDK 25
+                uses: actions/setup-java@v5
+                with:
+                    distribution: temurin
+                    java-version: '25'
+            -   name: Setup gradle
+                uses: gradle/actions/setup-gradle@v5
+            -   run: chmod +x gradlew
+            -   name: Build
+                run: ./gradlew build
+            # Don't use upload-artifact here, the auto updater installs the newest artifact of any workflow
+            -   name: Create Release
+                env:
+                    GH_TOKEN: ${{ github.token }}
+                    INPUT_TAG: ${{ inputs.tag }}
+                run: |
+                    minecraft_version=$(sed -n 's/^minecraft_version=//p' gradle.properties | tr -d '\r')
+                    tag="${INPUT_TAG:-$minecraft_version}"
+                    gh release create "$tag" build/libs/*.jar \
+                        --target "$GITHUB_SHA" \
+                        --title "$tag" \
+                        --notes "This release is not always up-to-date. Actions have updated releases (If you do not have a logged in github account the auto updater will install the most recent version for you if enabled and after a couple restarts)"

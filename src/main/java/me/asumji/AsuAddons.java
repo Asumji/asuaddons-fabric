@@ -8,6 +8,7 @@ import me.asumji.commands.ReportCommand;
 import me.asumji.commands.SimulateCommand;
 import me.asumji.gui.config.ConfigManager;
 import me.asumji.features.*;
+import me.asumji.util.Nick;
 import me.asumji.util.Shortcuts;
 import me.asumji.util.Variables;
 import net.fabricmc.api.ModInitializer;
@@ -26,8 +27,8 @@ public class AsuAddons implements ModInitializer {
     public static final Gson GSON = new GsonBuilder().setPrettyPrinting().excludeFieldsWithoutExposeAnnotation().create();
 	public static final String MOD_ID = "asuaddons";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    public static final String MOD_VERSION = "1.8.0";
-    public static final String MINECRAFT_VERSION = "26.1";
+    public static final String MOD_VERSION = "1.9.0";
+    public static final String MINECRAFT_VERSION = "26.2";
     public static final String NAMESPACE = "au";
     public static final String API_PROXY = "https://asumji.dev/";
     public static final String MOD_PREFIX = "§6AU > §r";
@@ -42,6 +43,7 @@ public class AsuAddons implements ModInitializer {
         ConfigCommand.init();
         SimulateCommand.init();
         Variables.init();
+        Nick.init();
         Autopet.init();
         LividTimer.init();
         BloodGiant.init();
@@ -59,6 +61,7 @@ public class AsuAddons implements ModInitializer {
         ReportCommand.init();
         MoveCommand.init();
         SimonSays.init();
+        ManiaFix.init();
 
         ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register(AsuAddons::joinWorld);
     }

@@ -3,7 +3,7 @@ plugins {
 	id 'maven-publish'
 }
 
-version = "1.8.0"
+version = "1.9.0"
 group = project.maven_group
 
 base {
@@ -23,6 +23,8 @@ repositories {
         name = "Terraformers"
         url = "https://maven.terraformersmc.com/"
     }
+
+    mavenCentral()
 }
 
 dependencies {
@@ -33,7 +35,6 @@ dependencies {
     include "org.notenoughupdates.moulconfig:${project.moulconfig_flavour}:${project.moulconfig_version}"
     implementation "net.fabricmc:fabric-language-kotlin:${project.flk_version}"
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-	
 }
 
 processResources {

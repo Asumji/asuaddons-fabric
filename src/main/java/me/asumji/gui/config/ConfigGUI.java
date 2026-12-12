@@ -5,6 +5,7 @@ import io.github.notenoughupdates.moulconfig.Config;
 import io.github.notenoughupdates.moulconfig.annotations.*;
 import io.github.notenoughupdates.moulconfig.common.text.StructuredText;
 import me.asumji.AsuAddons;
+import me.asumji.gui.config.categories.DebugCategory;
 import me.asumji.gui.config.categories.DungeonCategory;
 import me.asumji.gui.config.categories.MainCategory;
 import me.asumji.gui.config.categories.MiscCategory;
@@ -26,4 +27,8 @@ public class ConfigGUI extends Config {
     @Expose
     @Category(name = "Misc", desc = "All Miscellaneous features.")
     public MiscCategory miscCategory = new MiscCategory();
+
+    @Expose
+    @Category(name = "Debug", desc = "Options to help find issues with features.")
+    public DebugCategory debugCategory = new DebugCategory();
 }

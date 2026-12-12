@@ -46,7 +46,7 @@ public class RNGMeterTooltip {
 
     private static void tooltipCallback(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipFlag tooltipType, List<Component> texts) {
         if (!ConfigManager.getConfig().miscCategory.rngMeterAccordion.rngMeterDetails) return;
-        Matcher matcher = Pattern.compile("(?:\\(\\d/\\d\\) )?(" + StringUtils.join(meters.keySet(), "|").replace("(", "\\(").replace(")", "\\)") + ") RNG Meter").matcher(Minecraft.getInstance().screen.getTitle().getString());
+        Matcher matcher = Pattern.compile("(?:\\(\\d/\\d\\) )?(" + StringUtils.join(meters.keySet(), "|").replace("(", "\\(").replace(")", "\\)") + ") RNG Meter").matcher(Minecraft.getInstance().gui.screen().getTitle().getString());
         if (!matcher.find() || itemStack.getComponents().get(DataComponents.CUSTOM_DATA) == null) return;
         int currentScore = 0;
         int neededScore = 0;

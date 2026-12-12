@@ -20,7 +20,7 @@ public class MoveCommand {
         dispatcher.register(ClientCommands.literal(AsuAddons.NAMESPACE)
             .then(ClientCommands.literal("move")
             .executes(context -> {
-                Minecraft.getInstance().schedule(() -> Minecraft.getInstance().setScreen(new MoveGUI()));
+                Minecraft.getInstance().schedule(() -> Minecraft.getInstance().gui.setScreen(new MoveGUI()));
                 return 1;
             })));
     }

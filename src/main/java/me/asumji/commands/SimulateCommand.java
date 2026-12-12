@@ -22,7 +22,7 @@ public class SimulateCommand {
             .then(ClientCommands.literal("simulate")
             .then(ClientCommands.argument("message", StringArgumentType.greedyString())
             .executes(context -> {
-                Minecraft.getInstance().getChatListener().handleSystemMessage(Component.literal(getString(context, "message").replaceAll("&(.)", "§$1")), false);
+                Minecraft.getInstance().gui.chatListener().handleSystemMessage(Component.literal(getString(context, "message").replaceAll("&(.)", "§$1")), false);
                 return 1;
             }))));
     }

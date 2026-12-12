@@ -1,6 +1,7 @@
 package me.asumji.gui.config.categories;
 
 import com.google.gson.annotations.Expose;
+import io.github.notenoughupdates.moulconfig.ChromaColour;
 import io.github.notenoughupdates.moulconfig.annotations.*;
 import me.asumji.gui.move.HudElement;
 import me.asumji.gui.move.MoveGUI;
@@ -141,5 +142,32 @@ public class MiscCategory {
         @ConfigOption(name = "Calculate Total Bazaar Value", desc = "Adds an Overlay to show how much your Bazaar is worth if everything sells.")
         @ConfigEditorBoolean
         public boolean sellValueBZ = false;
+    }
+
+    @Expose
+    @Accordion
+    @ConfigOption(name = "Vampire Slayer", desc = "Vampire Slayer Features.")
+    public VampireAccordion vampireAccordion = new VampireAccordion();
+
+    public static class VampireAccordion {
+        @Expose
+        @ConfigOption(name = "Mania Display", desc = "Highlights the safe blocks during your boss' Mania phase.")
+        @ConfigEditorBoolean
+        public boolean maniaDisplay = false;
+
+        @Expose
+        @ConfigOption(name = "Mania Performance Mode", desc = "Draws a single ring instead of highlighting every exact block.")
+        @ConfigEditorBoolean
+        public boolean maniaPerformance = false;
+
+        @Expose
+        @ConfigOption(name = "Mania Color", desc = "The color of the highlighted blocks/ring.")
+        @ConfigEditorColour
+        public String maniaColor = ChromaColour.special(0,127,0,255,0);
+
+        @Expose
+        @ConfigOption(name = "Last Mania Message", desc = "Message to send in party chat when the last Mania of your boss starts (leave empty to disable).\n{x}, {y}, {z} = your coords\n{coords} = x: {x}, y: {y}, z: {z}\nExample: {coords} Last Mania!")
+        @ConfigEditorText
+        public String lastManiaText = "";
     }
 }

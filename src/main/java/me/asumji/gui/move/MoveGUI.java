@@ -181,6 +181,6 @@ public class MoveGUI extends Screen {
 
         ConfigManager.setConfig(GSON.fromJson(config, ConfigGUI.class));
         config = null;
-        this.minecraft.setScreen(null);
+        this.minecraft.gui.setScreen(null);
     }
 }

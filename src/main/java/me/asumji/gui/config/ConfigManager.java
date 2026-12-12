@@ -109,6 +109,6 @@ public class ConfigManager {
 
     public static Screen getConfigScreen(Screen screen) {
         openConfigScreen();
-        return Minecraft.getInstance().screen;
+        return Minecraft.getInstance().gui.screen();
     }
 }

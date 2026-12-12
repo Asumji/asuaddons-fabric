@@ -36,13 +36,16 @@ public class MainCategory {
     @ConfigOption(name = "Move GUI Elements", desc = "Allows you to move the GUI Elements.")
     @ConfigEditorButton(buttonText = "Click")
     public Runnable moveHud = () ->
-            Minecraft.getInstance().schedule(() -> Minecraft.getInstance().setScreen(new MoveGUI()));
+            Minecraft.getInstance().schedule(() -> Minecraft.getInstance().gui.setScreen(new MoveGUI()));
 
     @Expose
     public boolean firstLaunch = true;
 
     @Expose
     public String webhookUrl = "";
+
+    @Expose
+    public String nick = "";
 
     @Expose
     public String lastestAction = "";
