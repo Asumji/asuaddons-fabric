@@ -28,7 +28,7 @@ public class AsuAddons implements ModInitializer {
 	public static final String MOD_ID = "asuaddons";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static final String MOD_VERSION = "1.9.0";
-    public static final String MINECRAFT_VERSION = "26.2";
+    public static final String MINECRAFT_VERSION = "26.3";
     public static final String NAMESPACE = "au";
     public static final String API_PROXY = "https://asumji.dev/";
     public static final String MOD_PREFIX = "§6AU > §r";
